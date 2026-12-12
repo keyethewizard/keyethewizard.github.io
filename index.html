@@ -17,6 +17,19 @@
         background-color: #ffd9eb;
         padding: 1rem 2rem;
       }
+      .navbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: inline-flex;
+      }
+      .brand img {
+        display: block;
+        height: 40px;
+        width: auto;
+      }
       .navbar ul {
         display: flex;
         gap: 1.5rem;
@@ -33,12 +46,17 @@
   </head>
   <body>
     <nav class="navbar" aria-label="Main navigation">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/projects">Projects</a></li>
-        <li><a href="/contact">Contact</a></li>
-      </ul>
+      <div class="navbar-inner">
+        <a class="brand" href="/" aria-label="KeyeTheWizard home">
+          <img src="logo.svg" alt="KeyeTheWizard">
+        </a>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
     </nav>
   </body>
-</html
+</html>
