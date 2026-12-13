@@ -29,6 +29,26 @@
         font-weight: 700;
         text-decoration: none;
       }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      .whats-new {
+        margin-top: 2rem;
+      }
+      .whats-new h2 {
+        margin-bottom: 0.75rem;
+      }
+      .whats-new-card {
+        border: 1px solid #ffd9eb;
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+      }
+      .whats-new-card a {
+        color: #b94f82;
+        font-weight: 700;
+      }
     </style>
   </head>
   <body>
@@ -38,10 +58,9 @@
         <li><a href="about">About</a></li>
         <li><a href="projects">Projects</a></li>
         <li><a href="contact">Contact</a></li>
+        <li><a href="#whats-new">What's New</a></li>
       </ul>
     </nav>
-  </body>
-  
     <main class="shell">
       <section class="hero" id="about" aria-labelledby="page-title">
         <div class="hero-banner">
@@ -50,4 +69,12 @@
         </div>
       </section>
 
-</html
+      <section class="whats-new" id="whats-new" aria-labelledby="whats-new-title">
+        <h2 id="whats-new-title">What's New</h2>
+        <article class="whats-new-card">
+          <p>New content is coming from <a href="https://penguinmod.com/" target="_blank" rel="noopener noreferrer">PenguinMod</a>.</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
