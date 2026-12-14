@@ -105,4 +105,6 @@ test("local signup, signin, signout, and authenticated comments work without use
   assert.equal(homepage.status, 200);
   assert.match(homepage.body, /Sign up/);
   assert.doesNotMatch(homepage.body, /utteranc|Sign in with GitHub/);
+  assert.doesNotMatch(homepage.body, /Comments are temporarily unavailable/);
+  assert.doesNotMatch(homepage.body, /Unexpected token/);
 });

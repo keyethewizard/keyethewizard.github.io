@@ -213,15 +213,35 @@
       const commentStatus = document.getElementById("comment-status");
 
       async function loadComments() {
-        const [accountResponse, commentsResponse] = await Promise.all([
-          fetch("/api/me"),
-          fetch("/api/comments")
-        ]);
-        if (!accountResponse.ok || !commentsResponse.ok) {
-          throw new Error("Comments are temporarily unavailable.");
+        let accountResponse;
+        let commentsResponse;
+        try {
+          [accountResponse, commentsResponse] = await Promise.all([
+            fetch("/api/me"),
+            fetch("/api/comments")
+          ]);
+        } catch {
+          document.getElementById("comments").hidden = true;
+          return;
         }
-        const { user } = await accountResponse.json();
-        const { comments } = await commentsResponse.json();
+        if (!accountResponse.ok || !commentsResponse.ok) {
+          document.getElementById("comments").hidden = true;
+          return;
+        }
+
+        let accountData;
+        let commentsData;
+        try {
+          [accountData, commentsData] = await Promise.all([
+            accountResponse.json(),
+            commentsResponse.json()
+          ]);
+        } catch {
+          document.getElementById("comments").hidden = true;
+          return;
+        }
+        const { user } = accountData;
+        const { comments } = commentsData;
 
         if (user) {
           authLinks.replaceChildren();
@@ -272,20 +292,26 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ message: document.getElementById("comment-message").value })
           });
-          const result = await response.json();
-          if (!response.ok) throw new Error(result.error || "Could not post comment.");
+          let result;
+          const contentType = response.headers.get("content-type") || "";
+          if (contentType.includes("application/json")) {
+            try {
+              result = await response.json();
+            } catch {
+              result = null;
+            }
+          }
+          if (!response.ok) throw new Error(result?.error || "Could not post comment.");
           commentForm.reset();
           await loadComments();
         } catch (error) {
-          commentStatus.textContent = error.message;
+          commentStatus.textContent = error instanceof Error ? error.message : "Could not post comment.";
         } finally {
           button.disabled = false;
         }
       });
 
-      loadComments().catch((error) => {
-        commentStatus.textContent = error.message;
-      });
+      loadComments().catch(() => {});
     </script>
   </body>
 </html>

@@ -25,11 +25,19 @@ document.querySelector("[data-auth]").addEventListener("submit", async (event) =
         password
       })
     });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Authentication failed.");
+    let result;
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType.includes("application/json")) {
+      try {
+        result = await response.json();
+      } catch {
+        result = null;
+      }
+    }
+    if (!response.ok) throw new Error(result?.error || "Authentication failed.");
     window.location.assign("/");
   } catch (error) {
-    message.textContent = error.message;
+    message.textContent = error instanceof Error ? error.message : "Authentication failed.";
   } finally {
     button.disabled = false;
   }
