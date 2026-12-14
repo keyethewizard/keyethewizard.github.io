@@ -8,6 +8,8 @@ local.properties
 
 # Log/OS Files
 *.log
+node_modules/
+data/
 
 # Android Studio generated files and folders
 captures/

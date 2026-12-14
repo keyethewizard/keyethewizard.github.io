@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>Sign in - KeyeTheWizard</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Arial, sans-serif; color: #29232a; background: #fffafd; }
+      nav { background: #ffd9eb; padding: 1rem 2rem; }
+      nav a { color: #fff; font-weight: 700; text-decoration: none; }
+      main { max-width: 460px; margin: 3rem auto; padding: 0 1.25rem; }
+      form { display: grid; gap: 1rem; }
+      label { display: grid; gap: 0.4rem; font-weight: 700; }
+      input { width: 100%; border: 1px solid #d8c6cf; border-radius: 0.4rem; padding: 0.75rem; font: inherit; }
+      button { justify-self: start; border: 0; border-radius: 0.4rem; padding: 0.7rem 1rem; background: #b94f82; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+      #form-message { color: #9c244d; }
+      main a { color: #b94f82; }
+    </style>
+  </head>
+  <body>
+    <nav><a href="/">KeyeTheWizard</a></nav>
+    <main>
+      <h1>Sign in</h1>
+      <form data-auth="sign-in">
+        <label>Username
+          <input name="username" autocomplete="username" minlength="3" maxlength="24" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" maxlength="128" required>
+        </label>
+        <button type="submit">Sign in</button>
+        <p id="form-message" aria-live="polite"></p>
+      </form>
+      <p>New here? <a href="/sign-up.html">Create an account</a>.</p>
+    </main>
+    <script src="/auth.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>Sign up - KeyeTheWizard</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Arial, sans-serif; color: #29232a; background: #fffafd; }
+      nav { background: #ffd9eb; padding: 1rem 2rem; }
+      nav a { color: #fff; font-weight: 700; text-decoration: none; }
+      main { max-width: 460px; margin: 3rem auto; padding: 0 1.25rem; }
+      form { display: grid; gap: 1rem; }
+      label { display: grid; gap: 0.4rem; font-weight: 700; }
+      input { width: 100%; border: 1px solid #d8c6cf; border-radius: 0.4rem; padding: 0.75rem; font: inherit; }
+      button { justify-self: start; border: 0; border-radius: 0.4rem; padding: 0.7rem 1rem; background: #b94f82; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+      #form-message { color: #9c244d; }
+      main a { color: #b94f82; }
+      .hint { margin: -0.5rem 0 0; color: #725f6b; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <nav><a href="/">KeyeTheWizard</a></nav>
+    <main>
+      <h1>Create an account</h1>
+      <form data-auth="sign-up">
+        <label>Username
+          <input name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required>
+        </label>
+        <p class="hint">Use 3–24 letters, numbers, or underscores.</p>
+        <label>Password
+          <input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+        </label>
+        <label>Confirm password
+          <input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+        </label>
+        <p class="hint">Passwords must be at least 10 characters.</p>
+        <button type="submit">Sign up</button>
+        <p id="form-message" aria-live="polite"></p>
+      </form>
+      <p>Already have an account? <a href="/sign-in.html">Sign in</a>.</p>
+    </main>
+    <script src="/auth.js" defer></script>
+  </body>
+</html>
