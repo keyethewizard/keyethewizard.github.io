@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>KeyeTheWizard</title>
     <style>
       * {
@@ -11,6 +12,8 @@
       body {
         margin: 0;
         font-family: Arial, sans-serif;
+        color: #29232a;
+        background: #fffafd;
       }
       .navbar {
         width: 100%;
@@ -19,20 +22,49 @@
       }
       .navbar ul {
         display: flex;
+        align-items: center;
         gap: 1.5rem;
         margin: 0;
         padding: 0;
         list-style: none;
+      }
+      .navbar li:last-child {
+        margin-left: auto;
+      }
+      .navbar .auth-links {
+        display: flex;
+        gap: 1rem;
       }
       .navbar a {
         color: #ffffff;
         font-weight: 700;
         text-decoration: none;
       }
+      .navbar a:hover,
+      .navbar a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 0.25rem;
+      }
+      .navbar .auth-links span {
+        color: #fff;
+        font-weight: 700;
+      }
+      .navbar .auth-links button {
+        border: 0;
+        padding: 0;
+        background: none;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
       main {
         max-width: 960px;
         margin: 0 auto;
         padding: 2rem;
+      }
+      .hero-credit {
+        color: #725f6b;
       }
       .whats-new {
         margin-top: 2rem;
@@ -45,20 +77,101 @@
         border-radius: 0.75rem;
         padding: 1.25rem;
       }
+      .whats-new-card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
       .whats-new-card a {
         color: #b94f82;
         font-weight: 700;
+      }
+      .comments {
+        margin-top: 2.5rem;
+      }
+      .comments h2 {
+        margin-bottom: 0.25rem;
+      }
+      .comments-note {
+        margin-top: 0;
+        color: #725f6b;
+        font-size: 0.95rem;
+      }
+      .comment-form {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .comment-form[hidden] {
+        display: none;
+      }
+      .comment-form textarea,
+      .auth-form input {
+        width: 100%;
+        border: 1px solid #d8c6cf;
+        border-radius: 0.4rem;
+        padding: 0.75rem;
+        font: inherit;
+      }
+      .comment-form button,
+      .auth-form button {
+        justify-self: start;
+        border: 0;
+        border-radius: 0.4rem;
+        padding: 0.7rem 1rem;
+        background: #b94f82;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .comment-list {
+        margin-top: 1rem;
+        border-radius: 0.75rem;
+      }
+      .comment {
+        margin-top: 0.75rem;
+        border: 1px solid #f2d4e2;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        background: #fff;
+      }
+      .comment p {
+        margin: 0.5rem 0 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .comment-meta,
+      .comment-status {
+        color: #725f6b;
+        font-size: 0.95rem;
+      }
+      @media (max-width: 620px) {
+        .navbar {
+          padding: 0.75rem 1rem;
+        }
+        .navbar ul {
+          flex-wrap: wrap;
+          gap: 0.75rem 1rem;
+        }
+        .navbar li:last-child {
+          margin-left: 0;
+        }
+        main {
+          padding: 1.25rem 1rem;
+        }
       }
     </style>
   </head>
   <body>
     <nav class="navbar" aria-label="Main navigation">
       <ul>
-        <li><a href="/"><img src="https://keyethewizard.github.io/logo.svg" alt="logo" width="20"height="15"></a></li>
+        <li><a href="/"><img src="logo.svg" alt="logo" width="20" height="15"></a></li>
         <li><a href="about">About</a></li>
         <li><a href="projects">Projects</a></li>
         <li><a href="contact">Contact</a></li>
         <li><a href="more">More</a></li>
+        <li class="auth-links" id="auth-links"><a href="/sign-in.html">Sign in</a><a href="/sign-up.html">Sign up</a></li>
       </ul>
     </nav>
     <main class="shell">
@@ -72,10 +185,107 @@
       <section class="whats-new" id="whats-new" aria-labelledby="whats-new-title">
         <h2 id="whats-new-title">What's New</h2>
         <article class="whats-new-card">
-          <img src="https://keyethewizard.github.io/amadoucdiop-sketch.svg" alt="logo" width="20"height="15"> <p>New content is coming from <a href="https://penguinmod.com/" target="_blank" rel="noopener noreferrer">PenguinMod</a>.</p>
+          <div class="whats-new-card-header">
+            <img src="amadoucdiop-sketch.svg" alt="" width="32" height="32">
+            <p>New content is coming from <a href="https://penguinmod.com/" target="_blank" rel="noopener noreferrer">PenguinMod</a>.</p>
+          </div>
           <i>by amadoucdiop-sketch</i>
         </article>
       </section>
+
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <h2 id="comments-title">Comments</h2>
+        <p class="comments-note" id="comment-prompt">Sign in to join the conversation.</p>
+        <form class="comment-form" id="comment-form" hidden>
+          <label for="comment-message">Write a comment</label>
+          <textarea id="comment-message" name="message" rows="4" maxlength="500" required></textarea>
+          <button type="submit">Post comment</button>
+        </form>
+        <p class="comment-status" id="comment-status" aria-live="polite"></p>
+        <div class="comment-list" id="comment-list" aria-live="polite"></div>
+      </section>
     </main>
+    <script>
+      const authLinks = document.getElementById("auth-links");
+      const commentPrompt = document.getElementById("comment-prompt");
+      const commentForm = document.getElementById("comment-form");
+      const commentList = document.getElementById("comment-list");
+      const commentStatus = document.getElementById("comment-status");
+
+      async function loadComments() {
+        const [accountResponse, commentsResponse] = await Promise.all([
+          fetch("/api/me"),
+          fetch("/api/comments")
+        ]);
+        if (!accountResponse.ok || !commentsResponse.ok) {
+          throw new Error("Comments are temporarily unavailable.");
+        }
+        const { user } = await accountResponse.json();
+        const { comments } = await commentsResponse.json();
+
+        if (user) {
+          authLinks.replaceChildren();
+          const accountLabel = document.createElement("span");
+          accountLabel.textContent = `Signed in as ${user.username}`;
+          const signOut = document.createElement("button");
+          signOut.type = "button";
+          signOut.textContent = "Sign out";
+          signOut.addEventListener("click", async () => {
+            await fetch("/api/sign-out", { method: "POST" });
+            window.location.reload();
+          });
+          authLinks.append(accountLabel, signOut);
+          commentPrompt.hidden = true;
+          commentForm.hidden = false;
+        } else {
+          authLinks.replaceChildren();
+          for (const [label, href] of [["Sign in", "/sign-in.html"], ["Sign up", "/sign-up.html"]]) {
+            const link = document.createElement("a");
+            link.textContent = label;
+            link.href = href;
+            authLinks.append(link);
+          }
+        }
+
+        commentList.replaceChildren();
+        for (const comment of comments) {
+          const article = document.createElement("article");
+          article.className = "comment";
+          const meta = document.createElement("div");
+          meta.className = "comment-meta";
+          meta.textContent = `${comment.username} · ${new Date(comment.createdAt).toLocaleString()}`;
+          const message = document.createElement("p");
+          message.textContent = comment.message;
+          article.append(meta, message);
+          commentList.append(article);
+        }
+      }
+
+      commentForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        commentStatus.textContent = "";
+        const button = commentForm.querySelector("button");
+        button.disabled = true;
+        try {
+          const response = await fetch("/api/comments", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: document.getElementById("comment-message").value })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Could not post comment.");
+          commentForm.reset();
+          await loadComments();
+        } catch (error) {
+          commentStatus.textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      loadComments().catch((error) => {
+        commentStatus.textContent = error.message;
+      });
+    </script>
   </body>
 </html>

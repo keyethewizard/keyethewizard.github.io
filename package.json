@@ -1,0 +1,14 @@
+{
+  "name": "keyethewizard-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KeyeTheWizard site with self-hosted accounts and comments",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check auth.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
