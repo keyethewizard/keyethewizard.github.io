@@ -34,10 +34,10 @@ document.querySelector("[data-auth]").addEventListener("submit", async (event) =
         result = null;
       }
     }
-    if (!response.ok) throw new Error(result?.error || "Authentication failed.");
+    if (!response.ok) throw new Error(result?.error || "");
     window.location.assign("/");
   } catch (error) {
-    message.textContent = error instanceof Error ? error.message : "Authentication failed.";
+    message.textContent = error instanceof Error ? error.message : "";
   } finally {
     button.disabled = false;
   }

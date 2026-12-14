@@ -14,6 +14,7 @@
         font-family: Arial, sans-serif;
         color: #29232a;
         background: #fffafd;
+        --accent: #d65f95;
       }
       .navbar {
         width: 100%;
@@ -119,11 +120,16 @@
         border: 0;
         border-radius: 0.4rem;
         padding: 0.7rem 1rem;
-        background: #b94f82;
+        background: var(--accent);
         color: #fff;
         font: inherit;
         font-weight: 700;
         cursor: pointer;
+      }
+      .comment-form button:focus-visible,
+      .auth-form button:focus-visible {
+        outline: 3px solid #f3a8ca;
+        outline-offset: 3px;
       }
       .comment-list {
         margin-top: 1rem;

@@ -106,6 +106,7 @@ test("local signup, signin, signout, and authenticated comments work without use
   assert.match(homepage.body, /Sign up/);
   assert.match(homepage.body, /<section class="comments"/);
   assert.match(homepage.body, /id="comment-form"/);
+  assert.match(homepage.body, /--accent: #d65f95/);
   assert.doesNotMatch(homepage.body, /utteranc|Sign in with GitHub/);
   assert.doesNotMatch(homepage.body, /Comments are temporarily unavailable/);
   assert.doesNotMatch(homepage.body, /Unexpected token/);
