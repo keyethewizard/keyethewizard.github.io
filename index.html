@@ -221,11 +221,9 @@
             fetch("/api/comments")
           ]);
         } catch {
-          document.getElementById("comments").hidden = true;
           return;
         }
         if (!accountResponse.ok || !commentsResponse.ok) {
-          document.getElementById("comments").hidden = true;
           return;
         }
 
@@ -237,7 +235,6 @@
             commentsResponse.json()
           ]);
         } catch {
-          document.getElementById("comments").hidden = true;
           return;
         }
         const { user } = accountData;
