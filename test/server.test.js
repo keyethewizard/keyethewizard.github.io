@@ -108,6 +108,8 @@ test("local signup, signin, signout, and authenticated comments work without use
   assert.match(homepage.body, /id="comment-form"/);
   assert.match(homepage.body, /id="recent-commits"/);
   assert.match(homepage.body, /keyethewizard\.github\.io\/commits\?per_page=5/);
+  assert.match(homepage.body, /recent-commit-avatar/);
+  assert.match(homepage.body, /recent-commit-author/);
   assert.match(homepage.body, /--accent: #d65f95/);
   assert.doesNotMatch(homepage.body, /utteranc|Sign in with GitHub/);
   assert.doesNotMatch(homepage.body, /Comments are temporarily unavailable/);

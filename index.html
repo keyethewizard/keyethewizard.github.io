@@ -105,13 +105,39 @@
       }
       .recent-commit {
         display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 0.5rem 1rem;
-        align-items: baseline;
+        grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+        gap: 0.5rem 0.75rem;
+        align-items: center;
         border: 1px solid #f2d4e2;
         border-radius: 0.75rem;
         padding: 0.85rem 1rem;
         background: #fff;
+      }
+      .recent-commit-avatar {
+        display: grid;
+        width: 2.5rem;
+        height: 2.5rem;
+        place-items: center;
+        border-radius: 50%;
+        background: #ffd9eb;
+        color: #725f6b;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .recent-commit-avatar img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .recent-commit-details {
+        display: grid;
+        min-width: 0;
+        gap: 0.35rem;
+      }
+      .recent-commit-author {
+        color: #725f6b;
+        font-size: 0.85rem;
       }
       .recent-commit a {
         min-width: 0;
@@ -206,7 +232,10 @@
           padding: 1.25rem 1rem;
         }
         .recent-commit {
-          grid-template-columns: 1fr;
+          grid-template-columns: 2.5rem minmax(0, 1fr);
+        }
+        .recent-commit time {
+          grid-column: 2;
         }
       }
     </style>
@@ -283,11 +312,38 @@
             const item = document.createElement("li");
             item.className = "recent-commit";
 
+            const author = commit.author;
+            const authorName = author?.login || commit.commit.author?.name || "Unknown creator";
+            const avatar = document.createElement("span");
+            avatar.className = "recent-commit-avatar";
+            avatar.setAttribute("aria-hidden", "true");
+            if (author?.avatar_url) {
+              const image = document.createElement("img");
+              image.src = author.avatar_url;
+              image.alt = "";
+              avatar.append(image);
+            } else {
+              avatar.textContent = authorName.slice(0, 2).toUpperCase();
+            }
+
+            const details = document.createElement("div");
+            details.className = "recent-commit-details";
+
             const link = document.createElement("a");
             link.href = commit.html_url;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
             link.textContent = commit.commit.message.split("\n")[0];
+
+            const creator = document.createElement(author?.html_url ? "a" : "span");
+            creator.className = "recent-commit-author";
+            if (author?.html_url) {
+              creator.href = author.html_url;
+              creator.target = "_blank";
+              creator.rel = "noopener noreferrer";
+            }
+            creator.textContent = `by ${authorName}`;
+            details.append(link, creator);
 
             const time = document.createElement("time");
             const committedAt = commit.commit.author?.date;
@@ -297,7 +353,7 @@
               time.textContent = date.toLocaleDateString();
             }
 
-            item.append(link);
+            item.append(avatar, details);
             if (committedAt) item.append(time);
             recentCommitList.append(item);
           }
