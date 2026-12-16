@@ -12,13 +12,80 @@
       body {
         margin: 0;
         font-family: Arial, sans-serif;
-        color: #29232a;
-        background: #fffafd;
-        --accent: #d65f95;
+        color: var(--text);
+        background: var(--page-bg);
+        --page-bg: #fffafd;
+        --surface: #fff;
+        --text: #29232a;
+        --muted: #725f6b;
+        --nav-bg: #ffd9eb;
+        --border: #f2d4e2;
+        --soft: #ffd9eb;
+        --accent: #b94f82;
+        --button-bg: #b94f82;
+        --focus: #f3a8ca;
+        color-scheme: light;
+      }
+      body[data-palette="ocean"] {
+        --page-bg: #f7fcff;
+        --nav-bg: #d4f1f8;
+        --border: #c6e7ee;
+        --soft: #d4f1f8;
+        --accent: #227c9d;
+        --button-bg: #227c9d;
+        --focus: #8dd4e5;
+      }
+      body[data-palette="lavender"] {
+        --page-bg: #fcfaff;
+        --nav-bg: #e7dcf5;
+        --border: #e1d3f0;
+        --soft: #e7dcf5;
+        --accent: #7955a2;
+        --button-bg: #7955a2;
+        --focus: #bda1dd;
+      }
+      body[data-palette="forest"] {
+        --page-bg: #f8fcf8;
+        --nav-bg: #d8efe2;
+        --border: #cce5d5;
+        --soft: #d8efe2;
+        --accent: #34785a;
+        --button-bg: #34785a;
+        --focus: #9dc9ad;
+      }
+      body[data-mode="dark"] {
+        --page-bg: #18151a;
+        --surface: #252128;
+        --text: #f4edf2;
+        --muted: #c0b3bd;
+        --nav-bg: #242027;
+        --border: #48414a;
+        --soft: #332a32;
+        color-scheme: dark;
+      }
+      body[data-mode="dark"][data-palette="rose"] {
+        --accent: #e68ab0;
+        --button-bg: #8a315e;
+        --focus: #d65f95;
+      }
+      body[data-mode="dark"][data-palette="ocean"] {
+        --accent: #69c5df;
+        --button-bg: #155266;
+        --focus: #3b9eb8;
+      }
+      body[data-mode="dark"][data-palette="lavender"] {
+        --accent: #c1a4e5;
+        --button-bg: #563978;
+        --focus: #9977c2;
+      }
+      body[data-mode="dark"][data-palette="forest"] {
+        --accent: #85d0a2;
+        --button-bg: #25583f;
+        --focus: #58a979;
       }
       .navbar {
         width: 100%;
-        background-color: #ffd9eb;
+        background-color: var(--nav-bg);
         padding: 1rem 2rem;
       }
       .navbar ul {
@@ -37,7 +104,7 @@
         gap: 1rem;
       }
       .navbar a {
-        color: #ffffff;
+        color: var(--text);
         font-weight: 700;
         text-decoration: none;
       }
@@ -47,17 +114,40 @@
         text-underline-offset: 0.25rem;
       }
       .navbar .auth-links span {
-        color: #fff;
+        color: var(--text);
         font-weight: 700;
       }
       .navbar .auth-links button {
         border: 0;
         padding: 0;
         background: none;
-        color: #fff;
+        color: var(--text);
         font: inherit;
         font-weight: 700;
         cursor: pointer;
+      }
+      .theme-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .theme-controls select,
+      .theme-controls button {
+        border: 1px solid var(--border);
+        border-radius: 0.4rem;
+        padding: 0.45rem 0.65rem;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.9rem;
+      }
+      .theme-controls button {
+        cursor: pointer;
+      }
+      .theme-controls select:focus-visible,
+      .theme-controls button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
       }
       main {
         max-width: 960px;
@@ -65,7 +155,7 @@
         padding: 2rem;
       }
       .hero-credit {
-        color: #725f6b;
+        color: var(--muted);
       }
       .whats-new {
         margin-top: 2rem;
@@ -74,7 +164,7 @@
         margin-bottom: 0.75rem;
       }
       .whats-new-card {
-        border: 1px solid #ffd9eb;
+        border: 1px solid var(--border);
         border-radius: 0.75rem;
         padding: 1.25rem;
       }
@@ -84,7 +174,7 @@
         gap: 0.5rem;
       }
       .whats-new-card a {
-        color: #b94f82;
+        color: var(--accent);
         font-weight: 700;
       }
       .recent-commits {
@@ -108,10 +198,10 @@
         grid-template-columns: 2.5rem minmax(0, 1fr) auto;
         gap: 0.5rem 0.75rem;
         align-items: center;
-        border: 1px solid #f2d4e2;
+        border: 1px solid var(--border);
         border-radius: 0.75rem;
         padding: 0.85rem 1rem;
-        background: #fff;
+        background: var(--surface);
       }
       .recent-commit-avatar {
         display: grid;
@@ -119,8 +209,8 @@
         height: 2.5rem;
         place-items: center;
         border-radius: 50%;
-        background: #ffd9eb;
-        color: #725f6b;
+        background: var(--soft);
+        color: var(--muted);
         font-size: 0.8rem;
         font-weight: 700;
       }
@@ -136,21 +226,22 @@
         gap: 0.35rem;
       }
       .recent-commit-author {
-        color: #725f6b;
+        color: var(--muted);
         font-size: 0.85rem;
       }
       .recent-commit a {
         min-width: 0;
         overflow-wrap: anywhere;
+        color: var(--accent);
       }
       .recent-commit time {
-        color: #725f6b;
+        color: var(--muted);
         font-size: 0.85rem;
         white-space: nowrap;
       }
       .recent-commits-status {
         margin: 0;
-        color: #725f6b;
+        color: var(--muted);
       }
       .comments {
         margin-top: 2.5rem;
@@ -160,7 +251,7 @@
       }
       .comments-note {
         margin-top: 0;
-        color: #725f6b;
+        color: var(--muted);
         font-size: 0.95rem;
       }
       .comment-form {
@@ -174,9 +265,11 @@
       .comment-form textarea,
       .auth-form input {
         width: 100%;
-        border: 1px solid #d8c6cf;
+        border: 1px solid var(--border);
         border-radius: 0.4rem;
         padding: 0.75rem;
+        background: var(--surface);
+        color: var(--text);
         font: inherit;
       }
       .comment-form button,
@@ -185,7 +278,7 @@
         border: 0;
         border-radius: 0.4rem;
         padding: 0.7rem 1rem;
-        background: var(--accent);
+        background: var(--button-bg);
         color: #fff;
         font: inherit;
         font-weight: 700;
@@ -193,7 +286,7 @@
       }
       .comment-form button:focus-visible,
       .auth-form button:focus-visible {
-        outline: 3px solid #f3a8ca;
+        outline: 3px solid var(--focus);
         outline-offset: 3px;
       }
       .comment-list {
@@ -202,10 +295,10 @@
       }
       .comment {
         margin-top: 0.75rem;
-        border: 1px solid #f2d4e2;
+        border: 1px solid var(--border);
         border-radius: 0.75rem;
         padding: 1rem;
-        background: #fff;
+        background: var(--surface);
       }
       .comment p {
         margin: 0.5rem 0 0;
@@ -214,7 +307,7 @@
       }
       .comment-meta,
       .comment-status {
-        color: #725f6b;
+        color: var(--muted);
         font-size: 0.95rem;
       }
       @media (max-width: 620px) {
@@ -240,7 +333,7 @@
       }
     </style>
   </head>
-  <body>
+  <body data-palette="rose" data-mode="light">
     <nav class="navbar" aria-label="Main navigation">
       <ul>
         <li><a href="/"><img src="logo.svg" alt="logo" width="20" height="15"></a></li>
@@ -249,6 +342,15 @@
         <li><a href="contact">Contact</a></li>
         <li><a href="more">More</a></li>
         <li class="auth-links" id="auth-links"><a href="/sign-in.html">Sign in</a><a href="/sign-up.html">Sign up</a></li>
+        <li class="theme-controls">
+          <select id="theme-palette" aria-label="Color theme">
+            <option value="rose">Rose</option>
+            <option value="ocean">Ocean</option>
+            <option value="lavender">Lavender</option>
+            <option value="forest">Forest</option>
+          </select>
+          <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+        </li>
       </ul>
     </nav>
     <main class="shell">
@@ -296,6 +398,49 @@
       const commentStatus = document.getElementById("comment-status");
       const recentCommitList = document.getElementById("recent-commit-list");
       const recentCommitsStatus = document.getElementById("recent-commits-status");
+      const themePalette = document.getElementById("theme-palette");
+      const themeToggle = document.getElementById("theme-toggle");
+      const palettes = ["rose", "ocean", "lavender", "forest"];
+      let selectedPalette = document.body.dataset.palette;
+      let selectedMode = document.body.dataset.mode;
+
+      try {
+        const savedTheme = JSON.parse(localStorage.getItem("site-theme") || "null");
+        if (palettes.includes(savedTheme?.palette)) selectedPalette = savedTheme.palette;
+        if (savedTheme?.mode === "dark" || savedTheme?.mode === "light") {
+          selectedMode = savedTheme.mode;
+        }
+      } catch {
+        // Continue with the default theme if stored preferences are unavailable or invalid.
+      }
+
+      function applyTheme() {
+        document.body.dataset.palette = selectedPalette;
+        document.body.dataset.mode = selectedMode;
+        themePalette.value = selectedPalette;
+        const isDark = selectedMode === "dark";
+        themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+        themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        try {
+          localStorage.setItem("site-theme", JSON.stringify({
+            palette: selectedPalette,
+            mode: selectedMode
+          }));
+        } catch {
+          // Theme controls still work for this page when preferences cannot be saved.
+        }
+      }
+
+      themePalette.addEventListener("change", () => {
+        selectedPalette = themePalette.value;
+        applyTheme();
+      });
+      themeToggle.addEventListener("click", () => {
+        selectedMode = selectedMode === "dark" ? "light" : "dark";
+        applyTheme();
+      });
+      applyTheme();
 
       async function loadRecentCommits() {
         try {
