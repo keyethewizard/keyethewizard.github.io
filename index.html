@@ -53,6 +53,96 @@
         --button-bg: #34785a;
         --focus: #9dc9ad;
       }
+      body[data-palette="red"] {
+        --page-bg: #fff8f8;
+        --nav-bg: #ffdada;
+        --border: #efbcbc;
+        --soft: #ffdada;
+        --accent: #b42332;
+        --button-bg: #b42332;
+        --focus: #f18a92;
+      }
+      body[data-palette="orange"] {
+        --page-bg: #fffaf5;
+        --nav-bg: #ffe1bd;
+        --border: #efd1ac;
+        --soft: #ffe1bd;
+        --accent: #b85b16;
+        --button-bg: #b85b16;
+        --focus: #f2ad70;
+      }
+      body[data-palette="yellow"] {
+        --page-bg: #fffefa;
+        --nav-bg: #fff0a8;
+        --border: #eadc8a;
+        --soft: #fff0a8;
+        --accent: #806600;
+        --button-bg: #806600;
+        --focus: #dfca55;
+      }
+      body[data-palette="green"] {
+        --page-bg: #f7fcf8;
+        --nav-bg: #cfeeda;
+        --border: #bddfc8;
+        --soft: #cfeeda;
+        --accent: #27784a;
+        --button-bg: #27784a;
+        --focus: #82c69d;
+      }
+      body[data-palette="blue"] {
+        --page-bg: #f7fbff;
+        --nav-bg: #cfe3fa;
+        --border: #bad3eb;
+        --soft: #cfe3fa;
+        --accent: #2468a7;
+        --button-bg: #2468a7;
+        --focus: #82add9;
+      }
+      body[data-palette="purple"] {
+        --page-bg: #faf8ff;
+        --nav-bg: #dfd7f7;
+        --border: #cbc1ea;
+        --soft: #dfd7f7;
+        --accent: #6848a8;
+        --button-bg: #6848a8;
+        --focus: #a78bd7;
+      }
+      body[data-palette="indigo"] {
+        --page-bg: #f8f8ff;
+        --nav-bg: #d9dcfb;
+        --border: #c3c7e9;
+        --soft: #d9dcfb;
+        --accent: #4652a7;
+        --button-bg: #4652a7;
+        --focus: #939bd5;
+      }
+      body[data-palette="violet"] {
+        --page-bg: #fcf8ff;
+        --nav-bg: #ead4fa;
+        --border: #dac0eb;
+        --soft: #ead4fa;
+        --accent: #7c3da5;
+        --button-bg: #7c3da5;
+        --focus: #bc8bd5;
+      }
+      body[data-palette="pink"] {
+        --page-bg: #fff8fc;
+        --nav-bg: #f9d2e6;
+        --border: #eabfd6;
+        --soft: #f9d2e6;
+        --accent: #b43d7a;
+        --button-bg: #b43d7a;
+        --focus: #df91b8;
+      }
+      body[data-palette="grey"] {
+        --page-bg: #fafafa;
+        --nav-bg: #e2e4e6;
+        --border: #cdd0d3;
+        --soft: #e2e4e6;
+        --accent: #596169;
+        --button-bg: #596169;
+        --focus: #9da4aa;
+      }
       body[data-mode="dark"] {
         --page-bg: #18151a;
         --surface: #252128;
@@ -83,6 +173,80 @@
         --button-bg: #25583f;
         --focus: #58a979;
       }
+      body[data-mode="dark"][data-palette="red"] {
+        --accent: #ff9aa4;
+        --button-bg: #7a2631;
+        --focus: #c75b66;
+      }
+      body[data-mode="dark"][data-palette="orange"] {
+        --accent: #ffc184;
+        --button-bg: #75401c;
+        --focus: #c77d3f;
+      }
+      body[data-mode="dark"][data-palette="yellow"] {
+        --accent: #f2d86b;
+        --button-bg: #66590a;
+        --focus: #bda63c;
+      }
+      body[data-mode="dark"][data-palette="green"] {
+        --accent: #88d7a4;
+        --button-bg: #24583b;
+        --focus: #55a875;
+      }
+      body[data-mode="dark"][data-palette="blue"] {
+        --accent: #91bced;
+        --button-bg: #234b73;
+        --focus: #5c8dbc;
+      }
+      body[data-mode="dark"][data-palette="purple"] {
+        --accent: #bea8e9;
+        --button-bg: #4e3d75;
+        --focus: #8068b2;
+      }
+      body[data-mode="dark"][data-palette="indigo"] {
+        --accent: #aeb7ef;
+        --button-bg: #343e79;
+        --focus: #737fb7;
+      }
+      body[data-mode="dark"][data-palette="violet"] {
+        --accent: #d3a4ef;
+        --button-bg: #5a3671;
+        --focus: #9c73b5;
+      }
+      body[data-mode="dark"][data-palette="pink"] {
+        --accent: #f0a2c8;
+        --button-bg: #74304f;
+        --focus: #b7668e;
+      }
+      body[data-mode="dark"][data-palette="grey"] {
+        --accent: #c5ccd2;
+        --button-bg: #454b50;
+        --focus: #879198;
+      }
+      body[data-palette="custom"] {
+        --accent: var(--custom-accent);
+        --button-bg: var(--custom-accent);
+        --focus: var(--custom-focus);
+        --nav-bg: var(--custom-nav);
+        --soft: var(--custom-nav);
+        --border: var(--custom-border);
+      }
+      body[data-outline="true"] .whats-new-card,
+      body[data-outline="true"] .recent-commit,
+      body[data-outline="true"] .comment,
+      body[data-outline="true"] .navbar,
+      body[data-outline="true"] .theme-controls select,
+      body[data-outline="true"] .theme-controls button,
+      body[data-outline="true"] .comment-form textarea,
+      body[data-outline="true"] .comment-form button {
+        border-width: 2px;
+        border-style: solid;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      body[data-outline="true"] .navbar {
+        border-bottom: 2px solid var(--accent);
+      }
       .navbar {
         width: 100%;
         background-color: var(--nav-bg);
@@ -112,6 +276,15 @@
       .navbar a:focus-visible {
         text-decoration: underline;
         text-underline-offset: 0.25rem;
+      }
+      .navbar button {
+        border: 0;
+        padding: 0;
+        background: none;
+        color: var(--text);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
       }
       .navbar .auth-links span {
         color: var(--text);
@@ -148,6 +321,18 @@
       .theme-controls button:focus-visible {
         outline: 3px solid var(--focus);
         outline-offset: 2px;
+      }
+      .theme-controls input[type="color"] {
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 1px solid var(--border);
+        border-radius: 0.4rem;
+        padding: 0.15rem;
+        background: var(--surface);
+        cursor: pointer;
+      }
+      .theme-controls input[type="color"][hidden] {
+        display: none;
       }
       main {
         max-width: 960px;
@@ -310,6 +495,134 @@
         color: var(--muted);
         font-size: 0.95rem;
       }
+      .ai-assistant-button {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 20;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+        padding: 0.75rem 1rem;
+        background: var(--button-bg);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+        cursor: pointer;
+      }
+      .ai-assistant-button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .ai-dialog {
+        width: min(560px, calc(100% - 2rem));
+        border: 2px solid var(--accent);
+        border-radius: 1rem;
+        padding: 0;
+        background: var(--surface);
+        color: var(--text);
+      }
+      .ai-dialog::backdrop {
+        background: rgb(20 15 20 / 55%);
+      }
+      .ai-dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.25rem;
+      }
+      .ai-dialog-header h2 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+      .ai-close {
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        width: 2rem;
+        height: 2rem;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .ai-chat {
+        max-height: 280px;
+        overflow-y: auto;
+        padding: 1rem 1.25rem;
+      }
+      .ai-message {
+        max-width: 85%;
+        margin: 0.5rem 0;
+        border-radius: 0.75rem;
+        padding: 0.75rem 0.85rem;
+        background: var(--soft);
+      }
+      .ai-message.user {
+        margin-left: auto;
+        background: var(--accent);
+        color: #fff;
+      }
+      .ai-form {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+        border-top: 1px solid var(--border);
+        padding: 1rem 1.25rem;
+      }
+      .ai-form input {
+        min-width: 0;
+        border: 1px solid var(--border);
+        border-radius: 0.4rem;
+        padding: 0.75rem;
+        background: var(--surface);
+        color: var(--text);
+      }
+      .ai-form button,
+      .site-footer a {
+        color: var(--accent);
+      }
+      .ai-form button {
+        border: 0;
+        border-radius: 0.4rem;
+        padding: 0.75rem 1rem;
+        background: var(--button-bg);
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ai-suggestions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0 1.25rem 1rem;
+      }
+      .ai-suggestions button {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.45rem 0.65rem;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .comment-guidelines {
+        margin-top: 1rem;
+        border-left: 3px solid var(--accent);
+        padding-left: 0.9rem;
+        color: var(--muted);
+      }
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem 1.25rem;
+        border-top: 1px solid var(--border);
+        padding: 1.25rem 2rem;
+        background: var(--surface);
+        text-align: center;
+      }
+      .site-footer a {
+        font-weight: 700;
+      }
       @media (max-width: 620px) {
         .navbar {
           padding: 0.75rem 1rem;
@@ -341,6 +654,7 @@
         <li><a href="projects">Projects</a></li>
         <li><a href="contact">Contact</a></li>
         <li><a href="more">More</a></li>
+        <li><button id="nav-ai-assistant" type="button">AI Assistant</button></li>
         <li class="auth-links" id="auth-links"><a href="/sign-in.html">Sign in</a><a href="/sign-up.html">Sign up</a></li>
         <li class="theme-controls">
           <select id="theme-palette" aria-label="Color theme">
@@ -348,7 +662,20 @@
             <option value="ocean">Ocean</option>
             <option value="lavender">Lavender</option>
             <option value="forest">Forest</option>
+            <option value="red">Red</option>
+            <option value="orange">Orange</option>
+            <option value="yellow">Yellow</option>
+            <option value="green">Green</option>
+            <option value="blue">Blue</option>
+            <option value="purple">Purple</option>
+            <option value="indigo">Indigo</option>
+            <option value="violet">Violet</option>
+            <option value="pink">Pink</option>
+            <option value="grey">Grey</option>
+            <option value="custom">Custom</option>
           </select>
+          <input id="custom-theme-color" type="color" value="#b94f82" aria-label="Custom theme color" hidden>
+          <button id="outline-toggle" type="button" aria-label="Enable outlined theme" aria-pressed="false">Outline: Off</button>
           <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
         </li>
       </ul>
@@ -381,6 +708,10 @@
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <h2 id="comments-title">Comments</h2>
         <p class="comments-note" id="comment-prompt">Sign in to join the conversation.</p>
+        <p class="comment-guidelines">
+          <strong>Commenting guidelines:</strong> Be respectful, stay on topic, avoid harassment or spam,
+          and do not post personal or sensitive information. <a href="/commenting-guidelines.html">Read the full guidelines</a>.
+        </p>
         <form class="comment-form" id="comment-form" hidden>
           <label for="comment-message">Write a comment</label>
           <textarea id="comment-message" name="message" rows="4" maxlength="500" required></textarea>
@@ -390,6 +721,30 @@
         <div class="comment-list" id="comment-list" aria-live="polite"></div>
       </section>
     </main>
+    <button class="ai-assistant-button" id="ai-assistant-button" type="button" aria-haspopup="dialog">AI Assistant</button>
+    <dialog class="ai-dialog" id="ai-dialog" aria-labelledby="ai-dialog-title">
+      <div class="ai-dialog-header">
+        <h2 id="ai-dialog-title">KeyeTheWizard Assistant</h2>
+        <button class="ai-close" id="ai-close" type="button" aria-label="Close AI assistant">&times;</button>
+      </div>
+      <div class="ai-chat" id="ai-chat" aria-live="polite">
+        <p class="ai-message">Hi! I can help you explore the site, comment guidelines, privacy, terms, themes, and account features.</p>
+      </div>
+      <div class="ai-suggestions" aria-label="Suggested questions">
+        <button type="button" data-question="How do themes work?">Themes</button>
+        <button type="button" data-question="How do I comment?">Comments</button>
+        <button type="button" data-question="What does the privacy policy say?">Privacy</button>
+      </div>
+      <form class="ai-form" id="ai-form">
+        <input id="ai-input" name="question" autocomplete="off" placeholder="Ask about the site…" maxlength="300" required>
+        <button type="submit">Send</button>
+      </form>
+    </dialog>
+    <footer class="site-footer">
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/terms-of-service.html">Terms of Service</a>
+      <a href="/commenting-guidelines.html">Commenting Guidelines</a>
+    </footer>
     <script>
       const authLinks = document.getElementById("auth-links");
       const commentPrompt = document.getElementById("comment-prompt");
@@ -400,9 +755,16 @@
       const recentCommitsStatus = document.getElementById("recent-commits-status");
       const themePalette = document.getElementById("theme-palette");
       const themeToggle = document.getElementById("theme-toggle");
-      const palettes = ["rose", "ocean", "lavender", "forest"];
+      const customThemeColor = document.getElementById("custom-theme-color");
+      const outlineToggle = document.getElementById("outline-toggle");
+      const palettes = [
+        "rose", "ocean", "lavender", "forest", "red", "orange", "yellow",
+        "green", "blue", "purple", "indigo", "violet", "pink", "grey", "custom"
+      ];
       let selectedPalette = document.body.dataset.palette;
       let selectedMode = document.body.dataset.mode;
+      let customColor = "#b94f82";
+      let outlineEnabled = false;
 
       try {
         const savedTheme = JSON.parse(localStorage.getItem("site-theme") || "null");
@@ -410,22 +772,54 @@
         if (savedTheme?.mode === "dark" || savedTheme?.mode === "light") {
           selectedMode = savedTheme.mode;
         }
+        if (/^#[0-9a-f]{6}$/i.test(savedTheme?.customColor || "")) {
+          customColor = savedTheme.customColor;
+        }
+        outlineEnabled = savedTheme?.outline === true;
       } catch {
         // Continue with the default theme if stored preferences are unavailable or invalid.
+      }
+
+      function mixHex(color, target, amount) {
+        const parsed = color.replace("#", "");
+        const source = [0, 2, 4].map((index) => parseInt(parsed.slice(index, index + 2), 16));
+        const destination = [0, 2, 4].map((index) => parseInt(target.slice(index + 1, index + 3), 16));
+        return `#${source.map((channel, index) =>
+          Math.round(channel + (destination[index] - channel) * amount)
+            .toString(16)
+            .padStart(2, "0")
+        ).join("")}`;
+      }
+
+      function applyCustomTheme() {
+        const dark = selectedMode === "dark";
+        const nav = mixHex(customColor, "#ffffff", dark ? 0.25 : 0.78);
+        document.documentElement.style.setProperty("--custom-accent", customColor);
+        document.documentElement.style.setProperty("--custom-nav", nav);
+        document.documentElement.style.setProperty("--custom-border", mixHex(customColor, "#ffffff", dark ? 0.35 : 0.68));
+        document.documentElement.style.setProperty("--custom-focus", mixHex(customColor, "#ffffff", 0.45));
+        customThemeColor.value = customColor;
+        customThemeColor.hidden = selectedPalette !== "custom";
       }
 
       function applyTheme() {
         document.body.dataset.palette = selectedPalette;
         document.body.dataset.mode = selectedMode;
+        document.body.dataset.outline = String(outlineEnabled);
         themePalette.value = selectedPalette;
         const isDark = selectedMode === "dark";
         themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
         themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
         themeToggle.setAttribute("aria-pressed", String(isDark));
+        outlineToggle.textContent = outlineEnabled ? "Outline: On" : "Outline: Off";
+        outlineToggle.setAttribute("aria-pressed", String(outlineEnabled));
+        applyCustomTheme();
         try {
           localStorage.setItem("site-theme", JSON.stringify({
             palette: selectedPalette,
-            mode: selectedMode
+            mode: selectedMode,
+            customColor,
+            outline: outlineEnabled
           }));
         } catch {
           // Theme controls still work for this page when preferences cannot be saved.
@@ -436,11 +830,80 @@
         selectedPalette = themePalette.value;
         applyTheme();
       });
+      customThemeColor.addEventListener("input", () => {
+        customColor = customThemeColor.value;
+        selectedPalette = "custom";
+        applyTheme();
+      });
+      outlineToggle.addEventListener("click", () => {
+        outlineEnabled = !outlineEnabled;
+        applyTheme();
+      });
       themeToggle.addEventListener("click", () => {
         selectedMode = selectedMode === "dark" ? "light" : "dark";
         applyTheme();
       });
       applyTheme();
+
+      const aiDialog = document.getElementById("ai-dialog");
+      const aiChat = document.getElementById("ai-chat");
+      const aiForm = document.getElementById("ai-form");
+      const aiInput = document.getElementById("ai-input");
+
+      function openAssistant() {
+        if (typeof aiDialog.showModal === "function") aiDialog.showModal();
+        aiInput.focus();
+      }
+
+      function answerAssistant(question) {
+        const text = question.toLowerCase();
+        if (text.includes("theme") || text.includes("color") || text.includes("outline")) {
+          return "Use the theme menu to choose Red, Orange, Yellow, Green, Blue, Purple, Indigo, Violet, Pink, Grey, or the existing palettes. Custom opens a color picker, and Outline toggles an accent outline around key interface elements.";
+        }
+        if (text.includes("comment") || text.includes("guideline") || text.includes("post")) {
+          return "Sign in, then use the Comments form. Keep comments respectful and on topic, avoid harassment or spam, and do not share private or sensitive information. The full rules are in Commenting Guidelines.";
+        }
+        if (text.includes("privacy") || text.includes("data")) {
+          return "The Privacy Policy explains what account and comment information is stored and how it is used. Open Privacy Policy in the footer for the full details.";
+        }
+        if (text.includes("term") || text.includes("service")) {
+          return "The Terms of Service describe acceptable use and the rules for using this site. Open Terms of Service in the footer.";
+        }
+        if (text.includes("sign") || text.includes("account") || text.includes("password")) {
+          return "Use Sign up to create an account or Sign in to access an existing one. Passwords are required to be at least 10 characters.";
+        }
+        if (text.includes("project") || text.includes("about") || text.includes("contact")) {
+          return "About is on the main page, and Projects and Contact are navigation placeholders for the site's sections. Recent commits and What's New are also available below the hero.";
+        }
+        return "I can answer questions about themes, comments, accounts, privacy, terms, and navigating the site. Try asking one of those topics.";
+      }
+
+      function sendAssistantQuestion(question) {
+        const userMessage = document.createElement("p");
+        userMessage.className = "ai-message user";
+        userMessage.textContent = question;
+        aiChat.append(userMessage);
+
+        const assistantMessage = document.createElement("p");
+        assistantMessage.className = "ai-message";
+        assistantMessage.textContent = answerAssistant(question);
+        aiChat.append(assistantMessage);
+        aiChat.scrollTop = aiChat.scrollHeight;
+      }
+
+      document.getElementById("ai-assistant-button").addEventListener("click", openAssistant);
+      document.getElementById("nav-ai-assistant").addEventListener("click", openAssistant);
+      document.getElementById("ai-close").addEventListener("click", () => aiDialog.close());
+      aiForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const question = aiInput.value.trim();
+        if (!question) return;
+        sendAssistantQuestion(question);
+        aiForm.reset();
+      });
+      document.querySelectorAll("[data-question]").forEach((button) => {
+        button.addEventListener("click", () => sendAssistantQuestion(button.dataset.question));
+      });
 
       async function loadRecentCommits() {
         try {

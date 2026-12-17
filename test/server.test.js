@@ -112,6 +112,15 @@ test("local signup, signin, signout, and authenticated comments work without use
   assert.match(homepage.body, /recent-commit-author/);
   assert.match(homepage.body, /id="theme-palette"/);
   assert.match(homepage.body, /id="theme-toggle"/);
+  assert.match(homepage.body, /id="outline-toggle"/);
+  assert.match(homepage.body, /id="custom-theme-color"/);
+  assert.match(homepage.body, /data-palette="red"/);
+  assert.match(homepage.body, /<option value="orange">Orange<\/option>/);
+  assert.match(homepage.body, /<option value="grey">Grey<\/option>/);
+  assert.match(homepage.body, /id="ai-assistant-button"/);
+  assert.match(homepage.body, /Privacy Policy/);
+  assert.match(homepage.body, /Terms of Service/);
+  assert.match(homepage.body, /Commenting Guidelines/);
   assert.match(homepage.body, /data-palette="ocean"/);
   assert.match(homepage.body, /localStorage\.setItem\("site-theme"/);
   assert.doesNotMatch(homepage.body, /utteranc|Sign in with GitHub/);
