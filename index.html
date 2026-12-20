@@ -348,6 +348,40 @@
       .whats-new h2 {
         margin-bottom: 0.75rem;
       }
+      .site-tips {
+        margin-top: 2rem;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        background: var(--surface);
+      }
+      .site-tips h2 {
+        margin: 0 0 0.5rem;
+      }
+      .site-tip-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .site-tip-content p {
+        margin: 0;
+      }
+      .site-tip-content button {
+        flex: 0 0 auto;
+        border: 0;
+        border-radius: 0.4rem;
+        padding: 0.65rem 0.85rem;
+        background: var(--button-bg);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .site-tip-content button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
       .whats-new-card {
         border: 1px solid var(--border);
         border-radius: 0.75rem;
@@ -688,6 +722,14 @@
         </div>
       </section>
 
+      <section class="site-tips" aria-labelledby="site-tips-title">
+        <h2 id="site-tips-title">Tip of the moment</h2>
+        <div class="site-tip-content">
+          <p id="site-tip" aria-live="polite"></p>
+          <button id="refresh-tip" type="button">Another tip</button>
+        </div>
+      </section>
+
       <section class="whats-new" id="whats-new" aria-labelledby="whats-new-title">
         <h2 id="whats-new-title">What's New</h2>
         <article class="whats-new-card">
@@ -757,6 +799,16 @@
       const themeToggle = document.getElementById("theme-toggle");
       const customThemeColor = document.getElementById("custom-theme-color");
       const outlineToggle = document.getElementById("outline-toggle");
+      const siteTip = document.getElementById("site-tip");
+      const refreshTip = document.getElementById("refresh-tip");
+      const tips = [
+        "Choose a color theme from the menu to personalize the site.",
+        "Turn on dark mode with the theme button in the navigation bar.",
+        "Sign in to join the conversation in the comments.",
+        "Check What's New for the latest site updates.",
+        "Recent commits show what has changed on the site."
+      ];
+      let currentTipIndex = -1;
       const palettes = [
         "rose", "ocean", "lavender", "forest", "red", "orange", "yellow",
         "green", "blue", "purple", "indigo", "violet", "pink", "grey", "custom"
@@ -765,6 +817,18 @@
       let selectedMode = document.body.dataset.mode;
       let customColor = "#b94f82";
       let outlineEnabled = false;
+
+      function showRandomTip() {
+        let nextTipIndex = Math.floor(Math.random() * tips.length);
+        while (tips.length > 1 && nextTipIndex === currentTipIndex) {
+          nextTipIndex = Math.floor(Math.random() * tips.length);
+        }
+        currentTipIndex = nextTipIndex;
+        siteTip.textContent = tips[currentTipIndex];
+      }
+
+      refreshTip.addEventListener("click", showRandomTip);
+      showRandomTip();
 
       try {
         const savedTheme = JSON.parse(localStorage.getItem("site-theme") || "null");
