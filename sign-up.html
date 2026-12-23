@@ -30,6 +30,9 @@
           <input name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required>
         </label>
         <p class="hint">Use 3–24 letters, numbers, or underscores.</p>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" maxlength="254" required>
+        </label>
         <label>Password
           <input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
         </label>
@@ -42,6 +45,8 @@
       </form>
       <p>Already have an account? <a href="/sign-in.html">Sign in</a>.</p>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="/supabase-config.js"></script>
     <script src="/auth.js" defer></script>
   </body>
 </html>

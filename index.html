@@ -342,6 +342,29 @@
       .hero-credit {
         color: var(--muted);
       }
+      .hero-banner {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .hero-profile {
+        flex: 0 0 auto;
+        width: 4.5rem;
+        height: 4.5rem;
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+        background: var(--surface);
+        object-fit: cover;
+      }
+      .hero-banner-copy {
+        min-width: 0;
+      }
+      .hero-banner-copy h1 {
+        margin-bottom: 0.35rem;
+      }
+      .hero-banner-copy p {
+        margin: 0;
+      }
       .whats-new {
         margin-top: 2rem;
       }
@@ -467,6 +490,42 @@
       }
       .comments h2 {
         margin-bottom: 0.25rem;
+      }
+      .page-likes {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 1.25rem 0 0.5rem;
+      }
+      .like-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.65rem 0.9rem;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .like-button[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--soft);
+        color: var(--accent);
+      }
+      .like-button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+      .like-button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .like-count,
+      .like-status {
+        color: var(--muted);
       }
       .comments-note {
         margin-top: 0;
@@ -717,8 +776,11 @@
     <main class="shell">
       <section class="hero" id="about" aria-labelledby="page-title">
         <div class="hero-banner">
-          <h1 id="page-title">An archive of stuff by me, with many capabilities!</h1>
-          <p class="hero-credit">Built off of <a href="https://classicmc-studios.github.io" target="_blank" rel="noopener noreferrer">classicmc-studios</a> and the <a href="https://gaiawindwave90.github.io" target="_blank" rel="noopener noreferrer">Gaia Zone.</a></p>
+          <img class="hero-profile" src="/default-pfp.svg" alt="KeyeTheWizard profile">
+          <div class="hero-banner-copy">
+            <h1 id="page-title">An archive of stuff by me, with many capabilities!</h1>
+            <p class="hero-credit">Built off of <a href="https://classicmc-studios.github.io" target="_blank" rel="noopener noreferrer">classicmc-studios</a> and the <a href="https://gaiawindwave90.github.io" target="_blank" rel="noopener noreferrer">Gaia Zone.</a></p>
+          </div>
         </div>
       </section>
 
@@ -746,7 +808,14 @@
           <ul class="recent-commit-list" id="recent-commit-list"></ul>
         </div>
       </section>
-<span class="likebtn-wrapper" data-show_like_label="false" data-dislike_enabled="false"></span>
+      <section class="page-likes" aria-label="Like this page">
+        <button class="like-button" id="like-button" type="button" aria-pressed="false">
+          <span aria-hidden="true">♥</span>
+          <span>Like</span>
+        </button>
+        <span class="like-count" id="like-count">0 likes</span>
+        <span class="like-status" id="like-status" aria-live="polite"></span>
+      </section>
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <h2 id="comments-title">Comments</h2>
         <p class="comments-note" id="comment-prompt">Sign in to join the conversation.</p>
@@ -791,8 +860,13 @@
       <a href="https://github.com/amadoucdiop-sketch">GitHub</a>
       <a href="https://ketey-ide.github.io">Editor</a>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="/supabase-config.js"></script>
     <script>
       const authLinks = document.getElementById("auth-links");
+      const likeButton = document.getElementById("like-button");
+      const likeCount = document.getElementById("like-count");
+      const likeStatus = document.getElementById("like-status");
       const commentPrompt = document.getElementById("comment-prompt");
       const commentForm = document.getElementById("comment-form");
       const commentList = document.getElementById("comment-list");
@@ -1040,50 +1114,34 @@
         }
       }
 
-      async function loadComments() {
-        let accountResponse;
-        let commentsResponse;
-        try {
-          [accountResponse, commentsResponse] = await Promise.all([
-            fetch("/api/me"),
-            fetch("/api/comments")
-          ]);
-        } catch {
-          return;
-        }
-        if (!accountResponse.ok || !commentsResponse.ok) {
+      let currentUser = null;
+
+      async function refreshAuth() {
+        if (!window.supabaseClient) {
+          likeStatus.textContent = "Account and like services could not load.";
           return;
         }
 
-        let accountData;
-        let commentsData;
-        try {
-          [accountData, commentsData] = await Promise.all([
-            accountResponse.json(),
-            commentsResponse.json()
-          ]);
-        } catch {
-          return;
-        }
-        const { user } = accountData;
-        const { comments } = commentsData;
+        const { data } = await window.supabaseClient.auth.getSession();
+        currentUser = data.session?.user || null;
+        authLinks.replaceChildren();
 
-        if (user) {
-          authLinks.replaceChildren();
+        if (currentUser) {
           const accountLabel = document.createElement("span");
-          accountLabel.textContent = `Signed in as ${user.username}`;
+          const username = currentUser.user_metadata?.username
+            || currentUser.email?.split("@")[0]
+            || "Account";
+          accountLabel.textContent = `Signed in as ${username}`;
+
           const signOut = document.createElement("button");
           signOut.type = "button";
           signOut.textContent = "Sign out";
           signOut.addEventListener("click", async () => {
-            await fetch("/api/sign-out", { method: "POST" });
+            await window.supabaseClient.auth.signOut();
             window.location.reload();
           });
           authLinks.append(accountLabel, signOut);
-          commentPrompt.hidden = true;
-          commentForm.hidden = false;
         } else {
-          authLinks.replaceChildren();
           for (const [label, href] of [["Sign in", "/sign-in.html"], ["Sign up", "/sign-up.html"]]) {
             const link = document.createElement("a");
             link.textContent = label;
@@ -1092,17 +1150,99 @@
           }
         }
 
-        commentList.replaceChildren();
-        for (const comment of comments) {
-          const article = document.createElement("article");
-          article.className = "comment";
-          const meta = document.createElement("div");
-          meta.className = "comment-meta";
-          meta.textContent = `${comment.username} · ${new Date(comment.createdAt).toLocaleString()}`;
-          const message = document.createElement("p");
-          message.textContent = comment.message;
-          article.append(meta, message);
-          commentList.append(article);
+        await loadLikes();
+      }
+
+      async function loadLikes() {
+        if (!window.supabaseClient) return;
+        likeButton.disabled = true;
+        likeStatus.textContent = "";
+
+        try {
+          const { count, error } = await window.supabaseClient
+            .from("page_likes")
+            .select("user_id", { count: "exact", head: true })
+            .eq("page_slug", "home");
+          if (error) throw error;
+
+          likeCount.textContent = `${count || 0} ${(count || 0) === 1 ? "like" : "likes"}`;
+
+          if (currentUser) {
+            const { data, error: likedError } = await window.supabaseClient
+              .from("page_likes")
+              .select("page_slug")
+              .eq("page_slug", "home")
+              .eq("user_id", currentUser.id)
+              .maybeSingle();
+            if (likedError) throw likedError;
+            const liked = Boolean(data);
+            likeButton.setAttribute("aria-pressed", String(liked));
+            likeButton.querySelector("span:last-child").textContent = liked ? "Liked" : "Like";
+          }
+        } catch {
+          likeStatus.textContent = "Likes need the database setup in supabase.sql.";
+        } finally {
+          likeButton.disabled = false;
+        }
+      }
+
+      likeButton.addEventListener("click", async () => {
+        if (!window.supabaseClient) return;
+        if (!currentUser) {
+          window.location.assign("/sign-in.html");
+          return;
+        }
+
+        likeButton.disabled = true;
+        likeStatus.textContent = "";
+        const liked = likeButton.getAttribute("aria-pressed") === "true";
+
+        try {
+          if (liked) {
+            const { error } = await window.supabaseClient
+              .from("page_likes")
+              .delete()
+              .eq("page_slug", "home")
+              .eq("user_id", currentUser.id);
+            if (error) throw error;
+          } else {
+            const { error } = await window.supabaseClient
+              .from("page_likes")
+              .insert({ page_slug: "home", user_id: currentUser.id });
+            if (error) throw error;
+          }
+          await loadLikes();
+        } catch (error) {
+          likeStatus.textContent = error instanceof Error ? error.message : "Could not update like.";
+          likeButton.disabled = false;
+        }
+      });
+
+      async function loadComments() {
+        try {
+          const commentsResponse = await fetch("/api/comments");
+          if (!commentsResponse.ok) return;
+          const commentsData = await commentsResponse.json();
+          const comments = commentsData.comments || [];
+          commentList.replaceChildren();
+          for (const comment of comments) {
+            const article = document.createElement("article");
+            article.className = "comment";
+            const meta = document.createElement("div");
+            meta.className = "comment-meta";
+            meta.textContent = `${comment.username} · ${new Date(comment.createdAt).toLocaleString()}`;
+            const message = document.createElement("p");
+            message.textContent = comment.message;
+            article.append(meta, message);
+            commentList.append(article);
+          }
+        } catch {
+          // Comments remain unavailable on static hosting without the Node API.
+        }
+
+        if (currentUser) {
+          commentPrompt.hidden = true;
+          commentForm.hidden = false;
         }
       }
 
@@ -1136,7 +1276,13 @@
         }
       });
 
-      loadComments().catch(() => {});
+      refreshAuth().then(loadComments).catch(() => {});
+      if (window.supabaseClient) {
+        window.supabaseClient.auth.onAuthStateChange((_event, session) => {
+          currentUser = session?.user || null;
+          refreshAuth().then(loadComments).catch(() => {});
+        });
+      }
       loadRecentCommits().catch(() => {});
     </script>
   </body>
