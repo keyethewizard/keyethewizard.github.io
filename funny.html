@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bee</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      #header {
+        width: 100%;
+        background-color: yellow;
+        color: white;
+        text-align: center;
+        font-family: "Courier New", Courier, monospace;
+      }
+      #insert {
+        padding-left: 10px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header">the ketey ide poo, based off of nmsderp</div>
+    <div id="insert"></div>
+
+    <script src="https://unpkg.com/md@0.6.0/dist/md.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+      $(() => {
+        fetch("https://corsproxy.io/?https%3A%2F%2Fcourses.cs.washington.edu%2Fcourses%2Fcse163%2F20wi%2Ffiles%2Flectures%2FL04%2Fbee-movie.txt")
+          .then((response) => response.text())
+          .then((data) => $('#insert').append(md(data)))
+      });
+    </script>
+  </body>
+  <footer>
+    <!-- LikeBtn.com BEGIN -->
+<span class="likebtn-wrapper" data-show_like_label="false" data-dislike_enabled="false"></span>
+<script>(function(d,e,s){if(d.getElementById("likebtn_wjs"))return;a=d.createElement(e);m=d.getElementsByTagName(e)[0];a.async=1;a.id="likebtn_wjs";a.src=s;m.parentNode.insertBefore(a, m)})(document,"script","//w.likebtn.com/js/w/widget.js");</script>
+<!-- LikeBtn.com END -->
+  </footer>
+</html>
