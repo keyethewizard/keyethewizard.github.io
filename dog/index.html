@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crazy Dog Facts</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #333;
+    }
+    
+    .heading {
+        font-size: 36px;
+        font-weight: bold;
+        text-align: center;
+        color: #fff;
+        animation: crazyBackground 10s infinite;
+    }
+    
+    @keyframes crazyBackground {
+        0% { background-color: #ff0000; }
+        25% { background-color: #00ff00; }
+        50% { background-color: #0000ff; }
+        75% { background-color: #ffff00; }
+        100% { background-color: #ff00ff; }
+    }
+</style>
+</head>
+<body>
+<h1 class="heading" id="dogFactHeading">Loading... Please wait</h1>
+<h1>RANDOM DOG FACTS LOL - Based off of nmsderp</h1>
+
+<script>
+    // Fetching data from the API
+    fetch('https://dog-api.kinduff.com/api/facts')
+        .then(response => response.json())
+        .then(data => {
+            const dogFact = data.facts;
+            document.getElementById('dogFactHeading').innerText = dogFact;
+        })
+        .catch(error => {
+            console.error('Error fetching dog fact:', error);
+            document.getElementById('dogFactHeading').innerText = 'Failed to fetch dog fact... Try refreshing. :( The reasons why this might display the error is: It maybe crashed, or broken.';
+        });
+</script>
+</body>
+</html>
