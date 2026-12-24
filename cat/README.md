@@ -1,6 +1,10 @@
 # Cat Facts
 > Main facts about **Cats** <br/>
 
+## Brand new
+> Nothing here. Enjoy your day!
+
+- <b><a href="https://keyethewizard.github.io/cat">The website</a></b>
 <details>
 	<summary>Extra Info</summary>
 	<ul>
@@ -11,3 +15,4 @@
 		</b>
 	</ul>
 </details>
+Based off of @ClassicMC-Studios
