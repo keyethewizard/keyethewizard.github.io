@@ -15,7 +15,7 @@ Accounts and comments are stored in the ignored `data/` directory. Back up this 
 
 The GitHub Pages version uses Supabase for account authentication and page likes:
 
-1. In Supabase, open SQL Editor and run `supabase.sql`.
+1. In Supabase, open SQL Editor and run `supabase.sql`. Its auth trigger automatically creates a profile row with the signup username and avatar for each new account.
 2. In Authentication > URL Configuration, add the site URL (for example `https://keyethewizard.github.io`) to allowed redirect URLs.
 3. Enable Email/Password authentication in Authentication > Providers.
 4. Use the public anon/publishable key only in browser configuration. Never add a Supabase service-role key to this repository.
