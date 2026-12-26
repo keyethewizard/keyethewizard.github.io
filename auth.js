@@ -7,7 +7,7 @@ document.querySelector("[data-auth]").addEventListener("submit", async (event) =
   const formData = new FormData(form);
   const password = formData.get("password");
   const action = form.dataset.auth;
-  message.textContent = "";
+  message.textContent = action === "sign-up" ? "Creating your account..." : "Signing in...";
 
   if (action === "sign-up" && password !== formData.get("confirmPassword")) {
     message.textContent = "Passwords do not match.";
