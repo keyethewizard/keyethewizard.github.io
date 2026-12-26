@@ -24,7 +24,7 @@
     <nav><a href="/">KeyeTheWizard</a></nav>
     <main>
       <h1>Sign in</h1>
-      <form data-auth="sign-in">
+      <form data-auth="sign-in" method="post">
         <label>Email
           <input name="email" type="email" autocomplete="email" maxlength="254" required>
         </label>
@@ -36,8 +36,8 @@
       </form>
       <p>New here? <a href="/sign-up.html">Create an account</a>.</p>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="/supabase-config.js"></script>
-    <script src="/auth.js" defer></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script defer src="/supabase-config.js"></script>
+    <script defer src="/auth.js"></script>
   </body>
 </html>
